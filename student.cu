@@ -20,7 +20,7 @@ void vector_sum(float* A, float* B, float* C, int n)  {
 
     vec_sum_kernel<<<ceil(n/256.0), 256>>>(d_A,d_B,d_C,n);
 
-    cudaMemcpy(d_C,C,size,cudaMemcpyDeviceToHost);
+    cudaMemcpy(C,d_C,size,cudaMemcpyDeviceToHost);
 
     cudaFree(d_A); cudaFree(d_B); cudaFree(d_C);
 }
